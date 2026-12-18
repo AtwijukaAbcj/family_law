@@ -822,7 +822,7 @@ def parse_date(value):
 
 def calculate_equalisation(total6_app, total6_resp):
     """
-    Equalisation = (Highest Net Family Property - Lowest Net Family Property) / 2
+    Equalization = (Highest Net Family Property - Lowest Net Family Property) / 2
     """
     total6_app = float(total6_app or 0)
     total6_resp = float(total6_resp or 0)
@@ -2599,7 +2599,7 @@ def net_family_property_13b_create_page2(request, pk):
 
 @login_required
 def net_family_property_13b_create_page3(request, pk):
-    """13B Page 3 - Excluded Property, Final Totals, and Equalisation Note."""
+    """13B Page 3 - Excluded Property, Final Totals, and Equalization Note."""
     statement = get_object_or_404(NetFamilyProperty13B, pk=pk)
 
     ExcludedFormSet = inlineformset_factory(
@@ -2624,7 +2624,7 @@ def net_family_property_13b_create_page3(request, pk):
         if excluded_formset.is_valid():
             excluded_formset.save()
 
-            # Save the editable Equalisation textarea note
+            # Save the editable Equalization textarea note
             final_totals.equalisation_note = request.POST.get("equalisation_note", "")
             final_totals.save()
 
@@ -2726,7 +2726,7 @@ def net_family_property_13b_view(request, pk):
     totals["total6_app"] = totals["total1_app"] - totals["total5_app"]
     totals["total6_resp"] = totals["total1_resp"] - totals["total5_resp"]
 
-    equalisation = calculate_equalisation(
+    equalization = calculate_equalisation(
     totals["total6_app"],
     totals["total6_resp"]
     )
@@ -2740,7 +2740,7 @@ def net_family_property_13b_view(request, pk):
         "excluded_properties": excluded_properties,
         "final_totals": final_totals,
         "totals": totals,
-        "equalisation": equalisation,
+        "equalization": equalization,
         "pk": pk,
     })
 
@@ -2789,7 +2789,7 @@ def net_family_property_13b_print(request, pk):
     totals["total6_app"] = totals["total1_app"] - totals["total5_app"]
     totals["total6_resp"] = totals["total1_resp"] - totals["total5_resp"]
 
-    equalisation = calculate_equalisation(
+    equalization = calculate_equalisation(
         totals["total6_app"],
         totals["total6_resp"]
     )
@@ -2826,7 +2826,7 @@ def net_family_property_13b_print(request, pk):
         "excluded_properties": excluded_properties,
         "final_totals": final_totals,
         "totals": totals,
-        "equalisation": equalisation,
+        "equalization": equalization,
         "pk": pk,
     })
 # ============================================================
@@ -4736,7 +4736,7 @@ def view_printed_copy(request, print_event_id):
             totals['total5_resp'] = totals['total2_resp'] + totals['total3_resp'] + totals['total4_resp']
             totals['total6_app'] = t1a - totals['total5_app']
             totals['total6_resp'] = t1r - totals['total5_resp']
-            equalisation = calculate_equalisation(
+            equalization = calculate_equalisation(
                 totals.get("total6_app", 0),
                 totals.get("total6_resp", 0)
             )
@@ -4744,7 +4744,7 @@ def view_printed_copy(request, print_event_id):
             assets = debts = marriage_properties = marriage_debts = excluded_properties = []
             final_totals = None
             totals = {}
-            equalisation = None
+            equalization = None
         context = {
             'form': form_obj,
             'statement': form_obj,
@@ -4756,7 +4756,7 @@ def view_printed_copy(request, print_event_id):
             'final_totals': final_totals,
             'totals': totals,
             'print_event': print_event,
-            "equalisation": equalisation,
+            "equalization": equalization,
             'view_only': True,
         }
     elif print_event.form_type == 'comparison_nfp':

@@ -350,7 +350,7 @@
   }
   .summary-strong .label{ color: var(--text); }
 
-  .equalisation-row{
+  .equalization-row{
     display:grid;
     grid-template-columns: 1fr 180px;
     gap: 12px;
@@ -361,24 +361,24 @@
     border-radius: 8px;
     background: rgba(var(--indigo), .06);
   }
-  .equalisation-note{
+  .equalization-note{
     min-height: 72px;
     resize: vertical;
   }
-  .equalisation-amount{
+  .equalization-amount{
     display:flex;
     flex-direction:column;
     justify-content:space-between;
     gap: 8px;
   }
-  .equalisation-amount .label{
+  .equalization-amount .label{
     color: var(--muted);
     font-weight: 950;
     font-size: 11px;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
-  .equalisation-amount .money-pill{
+  .equalization-amount .money-pill{
     width: 100%;
     min-width: 0;
     padding: 12px 10px;
@@ -705,19 +705,19 @@
                 </div>
               </div>
 
-              <div class="equalisation-row">
+              <div class="equalization-row">
                 <div>
-                  <label class="form-label fw-bold">Equalisation</label>
+                  <label class="form-label fw-bold">Equalization</label>
                   <textarea
                       name="equalisation_note"
                       id="equalisation_note"
                       class="form-control"
                       rows="3"
-                      placeholder="Enter equalisation notes here">{{ final_totals.equalisation_note|default:'' }}</textarea>
+                      placeholder="Enter equalization notes here">{{ final_totals.equalisation_note|default:'' }}</textarea>
                 </div>
-                <div class="equalisation-amount">
+                <div class="equalization-amount">
                   <div class="label">Auto calculated</div>
-                  <div class="money-pill" id="equalisation-amount">$0.00</div>
+                  <div class="money-pill" id="equalization-amount">$0.00</div>
                 </div>
               </div>
             </div>
@@ -933,11 +933,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateEqualisation(total6App, total6Resp) {
     const highestAmount = Math.max(total6App || 0, total6Resp || 0);
     const lowestAmount = Math.min(total6App || 0, total6Resp || 0);
-    const equalisation = (highestAmount - lowestAmount) / 2;
+    const equalization = (highestAmount - lowestAmount) / 2;
 
-    const equalisationEl = document.getElementById('equalisation-amount');
+    const equalisationEl = document.getElementById('equalization-amount');
     if (equalisationEl) {
-      equalisationEl.textContent = '$' + equalisation.toFixed(2);
+      equalisationEl.textContent = '$' + equalization.toFixed(2);
     }
   }
 
